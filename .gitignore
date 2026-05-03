@@ -1,0 +1,13 @@
+# Python virtual environment
+.venv/
+
+# External Linux kernel module build outputs
+*.ko
+*.mod
+*.mod.c
+*.mod.o
+*.o
+.*.cmd
+Module.symvers
+modules.order
+.tmp_versions/
