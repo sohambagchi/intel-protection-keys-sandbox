@@ -28,8 +28,7 @@
  * - Protection keys affect data accesses, not instruction fetch.
  *
  * Build example:
- *   printf 'obj-m += pkeys_detect.o\n' > Makefile
- *   make -C /lib/modules/$(uname -r)/build M="$PWD" modules
+ *   make
  *
  * Run example:
  *   sudo insmod pkeys_detect.ko

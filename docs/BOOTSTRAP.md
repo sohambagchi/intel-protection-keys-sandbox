@@ -2,7 +2,7 @@
 
 ## What Was Written
 
-The repository now contains `pkeys_detect.c`, a single-file Linux kernel module for x86-64 that detects and reports Intel protection-key support for:
+The repository now contains `pks-check/pkeys_detect.c`, a single-file Linux kernel module for x86-64 that detects and reports Intel protection-key support for:
 
 - PKU / PKRU for user-mode pages.
 - PKS / IA32_PKRS for supervisor-mode pages.
@@ -265,13 +265,38 @@ Implication:
 
 ## Build And Run
 
-This repository now also contains a minimal Kbuild `Makefile`:
+This repository now also contains `pks-check/Makefile`:
 
 ```make
 obj-m += pkeys_detect.o
+
+KDIR ?= /lib/modules/$(shell uname -r)/build
+PWD  := $(shell pwd)
+
+.PHONY: all clean
+
+all:
+	$(MAKE) -C $(KDIR) M=$(PWD) modules
+
+clean:
+	$(MAKE) -C $(KDIR) M=$(PWD) clean
 ```
 
-Build with:
+Build from the `pks-check/` directory with:
+
+```sh
+cd pks-check
+make
+```
+
+Clean build outputs with:
+
+```sh
+cd pks-check
+make clean
+```
+
+Or invoke Kbuild directly:
 
 ```sh
 make -C /lib/modules/$(uname -r)/build M="$PWD" modules
@@ -280,6 +305,7 @@ make -C /lib/modules/$(uname -r)/build M="$PWD" modules
 Load and inspect the report:
 
 ```sh
+cd pks-check
 sudo insmod pkeys_detect.ko
 journalctl -k -n 100 --no-pager
 ```
@@ -333,4 +359,4 @@ This split keeps the code readable while avoiding unnecessary abstractions.
 
 ## Bottom Line
 
-`pkeys_detect.c` is a direct-hardware diagnostic for x86-64 Linux kernel mode. It differentiates support from enablement, reads the architecturally correct registers, avoids undefined or fault-prone probing, and explains the limits of what the reported values mean.
+`pks-check/pkeys_detect.c` is a direct-hardware diagnostic for x86-64 Linux kernel mode. It differentiates support from enablement, reads the architecturally correct registers, avoids undefined or fault-prone probing, and explains the limits of what the reported values mean.
